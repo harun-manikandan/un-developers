@@ -6,7 +6,7 @@
     <title>United Nations of Developers | Official Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -16,239 +16,68 @@
             --text-dark: #1A1A1A;
             --text-gray: #555555;
             --white: #FFFFFF;
+            --hw-orange: #F5920B;
+            --hw-black: #1A1A1A;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--text-dark);
-            background-color: var(--white);
-            line-height: 1.6;
-        }
-        
-        .top-bar {
-            background-color: var(--un-dark-blue);
-            color: var(--white);
-            padding: 0.5rem 2rem;
-            font-size: 0.85rem;
-            display: flex;
-            justify-content: flex-end;
-            gap: 1.5rem;
-        }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
+        .top-bar { background-color: var(--un-dark-blue); color: var(--white); padding: 0.5rem 2rem; font-size: 0.85rem; display: flex; justify-content: flex-end; gap: 1.5rem; }
         .top-bar a { color: var(--white); text-decoration: none; opacity: 0.8; transition: 0.3s; }
         .top-bar a:hover { opacity: 1; }
-
-        header {
-            background: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-            color: var(--un-dark-blue);
-        }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--un-dark-blue); }
         .logo i { font-size: 2rem; color: var(--un-blue); }
-        .logo-text {
-            font-family: 'Merriweather', serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            line-height: 1.2;
-        }
+        .logo-text { font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
         .logo-text span { display: block; font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 400; color: var(--text-gray); letter-spacing: 1px; text-transform: uppercase; }
-        
         .nav-links { display: flex; gap: 2rem; }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: color 0.3s;
-        }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.3s; }
         .nav-links a:hover { color: var(--un-blue); }
-
-        .hero {
-            position: relative;
-            height: 80vh;
-            min-height: 500px;
-            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.8)), 
-                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--white);
-            padding: 2rem;
-        }
+        .hero { position: relative; height: 80vh; min-height: 500px; background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.8)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding: 2rem; }
         .hero-content { max-width: 800px; animation: fadeIn 1s ease-out; }
-        .hero h1 {
-            font-family: 'Merriweather', serif;
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
+        .hero h1 { font-family: 'Merriweather', serif; font-size: 3rem; margin-bottom: 1rem; line-height: 1.2; }
         .hero p { font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9; font-weight: 300; }
-        .btn-primary {
-            display: inline-block;
-            background-color: var(--un-blue);
-            color: var(--white);
-            padding: 1rem 2rem;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background 0.3s, transform 0.2s;
-        }
+        .btn-primary { display: inline-block; background-color: var(--un-blue); color: var(--white); padding: 1rem 2rem; text-decoration: none; font-weight: 600; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; transition: background 0.3s, transform 0.2s; }
         .btn-primary:hover { background-color: #007bb5; transform: translateY(-2px); }
-
         .section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
         .section-header { text-align: center; margin-bottom: 3rem; }
-        .section-header h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 2.2rem;
-            color: var(--un-dark-blue);
-            margin-bottom: 0.5rem;
-        }
-        .section-header .divider {
-            width: 60px;
-            height: 4px;
-            background: var(--un-blue);
-            margin: 0 auto;
-        }
-
-        .principles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        .principle-card {
-            background: var(--white);
-            padding: 2rem;
-            border-left: 4px solid var(--un-blue);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
+        .section-header h2 { font-family: 'Merriweather', serif; font-size: 2.2rem; color: var(--un-dark-blue); margin-bottom: 0.5rem; }
+        .section-header .divider { width: 60px; height: 4px; background: var(--un-blue); margin: 0 auto; }
+        .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .principle-card { background: var(--white); padding: 2rem; border-left: 4px solid var(--un-blue); box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.3s; }
         .principle-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
         .principle-card h3 { color: var(--un-dark-blue); margin-bottom: 0.75rem; font-size: 1.2rem; }
         .principle-card p { color: var(--text-gray); font-size: 0.95rem; }
-
-        .governance-bg { background-color: var(--un-light-bg); }
-        .council-container {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-        .council-member {
-            background: var(--white);
-            padding: 1.5rem 2rem;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            min-width: 220px;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
+        .council-container { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+        .council-member { background: var(--white); padding: 1.5rem 2rem; border-radius: 8px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); min-width: 220px; transition: transform 0.3s, box-shadow 0.3s; }
         .council-member:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
         .council-member i { font-size: 2.5rem; color: var(--un-blue); margin-bottom: 1rem; }
         .council-member h4 { margin-bottom: 0.25rem; }
-        .council-member h4 a { 
-            color: var(--un-dark-blue); 
-            text-decoration: none; 
-            transition: color 0.3s; 
-        }
-        .council-member h4 a:hover { 
-            color: var(--un-blue); 
-            text-decoration: underline; 
-        }
+        .council-member h4 a { color: var(--un-dark-blue); text-decoration: none; transition: color 0.3s; }
+        .council-member h4 a:hover { color: var(--un-blue); text-decoration: underline; }
         .council-member span { font-size: 0.85rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1px; }
-
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        .news-card {
-            background: var(--white);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border: 1px solid #e0e0e0;
-        }
-        .news-image {
-            height: 180px;
-            background: var(--un-dark-blue);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: 3rem;
-        }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .news-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e0e0e0; }
+        .news-image { height: 180px; background: var(--un-dark-blue); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 3rem; }
         .news-content { padding: 1.5rem; }
         .news-date { font-size: 0.8rem; color: var(--un-blue); font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
         .news-content h3 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--text-dark); }
         .news-content p { font-size: 0.9rem; color: var(--text-gray); }
-
-        footer {
-            background-color: var(--un-dark-blue);
-            color: var(--white);
-            padding: 4rem 2rem 2rem;
-        }
-        .footer-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-        .footer-col h4 {
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-            color: var(--un-blue);
-        }
+        footer { background-color: var(--un-dark-blue); color: var(--white); padding: 4rem 2rem 2rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-col h4 { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; color: var(--un-blue); }
         .footer-col ul { list-style: none; }
         .footer-col ul li { margin-bottom: 0.75rem; }
         .footer-col ul li a { color: rgba(255,255,255,0.7); text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
         .footer-col ul li a:hover { color: var(--white); }
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.5);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .nav-links { display: none; }
-            .logo-text { font-size: 1rem; }
-        }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+        /* ===== HynaWeb built-by badge ===== */
+        .built-by { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; transition: 0.3s; padding: 0.4rem 0.9rem; border-radius: 30px; border: 1px solid rgba(255,255,255,0.12); }
+        .built-by:hover { color: var(--white); border-color: var(--hw-orange); background: rgba(245,146,11,0.08); }
+        .built-by .hw-mark { height: 16px; width: auto; display: block; }
+        .built-by .hw-name { font-weight: 800; letter-spacing: 1px; color: var(--white); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .nav-links { display: none; } .logo-text { font-size: 1rem; } }
     </style>
 </head>
 <body>
@@ -262,16 +91,12 @@
         <div class="nav-container">
             <a href="#" class="logo">
                 <i class="fas fa-globe-americas"></i>
-                <div class="logo-text">
-                    United Nations
-                    <span>of Developers</span>
-                </div>
+                <div class="logo-text">United Nations<span>of Developers</span></div>
             </a>
             <nav class="nav-links">
                 <a href="#about">About</a>
                 <a href="#principles">Principles</a>
                 <a href="#governance">Governance</a>
-                <a href="#nations">Nations</a>
                 <a href="#resolutions">Resolutions</a>
                 <a href="#join">Join</a>
             </nav>
@@ -287,10 +112,7 @@
     </section>
 
     <section id="about" class="section">
-        <div class="section-header">
-            <h2>Our Mission</h2>
-            <div class="divider"></div>
-        </div>
+        <div class="section-header"><h2>Our Mission</h2><div class="divider"></div></div>
         <p style="text-align: center; max-width: 800px; margin: 0 auto; color: var(--text-gray); font-size: 1.1rem;">
             The world of development is enormous. Millions of developers, different backgrounds, technologies, and ambitions. 
             But despite all these differences, we share something: <strong>We are all builders of the same digital world.</strong><br><br>
@@ -299,154 +121,67 @@
     </section>
 
     <section id="principles" class="section" style="background-color: var(--un-light-bg);">
-        <div class="section-header">
-            <h2>Founding Principles</h2>
-            <div class="divider"></div>
-        </div>
+        <div class="section-header"><h2>Founding Principles</h2><div class="divider"></div></div>
         <div class="principles-grid">
-            <div class="principle-card">
-                <h3><i class="fas fa-crown" style="color: var(--un-blue); margin-right: 8px;"></i> Sovereign Identity</h3>
-                <p>Every recognized nation deserves its own identity, creativity, and recognition in the ecosystem.</p>
-            </div>
-            <div class="principle-card">
-                <h3><i class="fas fa-balance-scale" style="color: var(--un-blue); margin-right: 8px;"></i> Equality</h3>
-                <p>Respect is not determined by follower count, popularity, experience, or technical specialization.</p>
-            </div>
-            <div class="principle-card">
-                <h3><i class="fas fa-handshake" style="color: var(--un-blue); margin-right: 8px;"></i> Unity & Diplomacy</h3>
-                <p>Differences should be addressed through discussion, peaceful resolution, and constructive collaboration.</p>
-            </div>
-            <div class="principle-card">
-                <h3><i class="fas fa-lightbulb" style="color: var(--un-blue); margin-right: 8px;"></i> Innovation</h3>
-                <p>Encourage creativity, technological progress, and open knowledge sharing across all borders.</p>
-            </div>
-            <div class="principle-card">
-                <h3><i class="fas fa-shield-alt" style="color: var(--un-blue); margin-right: 8px;"></i> Integrity</h3>
-                <p>Institutional authority must be exercised responsibly to preserve stability and purpose.</p>
-            </div>
-            <div class="principle-card">
-                <h3><i class="fas fa-chart-line" style="color: var(--un-blue); margin-right: 8px;"></i> Collective Progress</h3>
-                <p>The success of one nation should inspire and elevate the progress of all others.</p>
-            </div>
+            <div class="principle-card"><h3><i class="fas fa-crown" style="color: var(--un-blue); margin-right: 8px;"></i> Sovereign Identity</h3><p>Every recognized nation deserves its own identity, creativity, and recognition in the ecosystem.</p></div>
+            <div class="principle-card"><h3><i class="fas fa-balance-scale" style="color: var(--un-blue); margin-right: 8px;"></i> Equality</h3><p>Respect is not determined by follower count, popularity, experience, or technical specialization.</p></div>
+            <div class="principle-card"><h3><i class="fas fa-handshake" style="color: var(--un-blue); margin-right: 8px;"></i> Unity & Diplomacy</h3><p>Differences should be addressed through discussion, peaceful resolution, and constructive collaboration.</p></div>
+            <div class="principle-card"><h3><i class="fas fa-lightbulb" style="color: var(--un-blue); margin-right: 8px;"></i> Innovation</h3><p>Encourage creativity, technological progress, and open knowledge sharing across all borders.</p></div>
+            <div class="principle-card"><h3><i class="fas fa-shield-alt" style="color: var(--un-blue); margin-right: 8px;"></i> Integrity</h3><p>Institutional authority must be exercised responsibly to preserve stability and purpose.</p></div>
+            <div class="principle-card"><h3><i class="fas fa-chart-line" style="color: var(--un-blue); margin-right: 8px;"></i> Collective Progress</h3><p>The success of one nation should inspire and elevate the progress of all others.</p></div>
         </div>
     </section>
 
     <section id="governance" class="section">
         <div class="section-header">
-            <h2>The Founding Council</h2>
-            <div class="divider"></div>
+            <h2>The Founding Council</h2><div class="divider"></div>
             <p style="color: var(--text-gray); margin-top: 1rem;">The initial founding authority responsible for protecting principles and maintaining institutional integrity.</p>
         </div>
         <div class="council-container">
-            <div class="council-member">
-                <i class="fas fa-user-tie"></i>
-                <h4><a href="https://dev.to/akhourianmolkumar" target="_blank" rel="noopener noreferrer">@akhourianmolkumar</a></h4>
-                <span>Founding Member</span>
-            </div>
-            <div class="council-member">
-                <i class="fas fa-user-tie"></i>
-                <h4><a href="https://dev.to/effessdev" target="_blank" rel="noopener noreferrer">@effessdev</a></h4>
-                <span>Founding Member</span>
-            </div>
-            <div class="council-member">
-                <i class="fas fa-user-tie"></i>
-                <h4><a href="https://dev.to/puneetkumar2010" target="_blank" rel="noopener noreferrer">@puneetkumar2010</a></h4>
-                <span>Founding Member</span>
-            </div>
+            <div class="council-member"><i class="fas fa-user-tie"></i><h4><a href="https://dev.to/akhourianmolkumar" target="_blank" rel="noopener noreferrer">@akhourianmolkumar</a></h4><span>Founding Member</span></div>
+            <div class="council-member"><i class="fas fa-user-tie"></i><h4><a href="https://dev.to/effessdev" target="_blank" rel="noopener noreferrer">@effessdev</a></h4><span>Founding Member</span></div>
+            <div class="council-member"><i class="fas fa-user-tie"></i><h4><a href="https://dev.to/puneetkumar2010" target="_blank" rel="noopener noreferrer">@puneetkumar2010</a></h4><span>Founding Member</span></div>
         </div>
     </section>
 
-    <section id="nations" class="section" style="background-color: var(--un-light-bg);">
-        <div class="section-header">
-            <h2>Recognized Nations & Ambassadors</h2>
-            <div class="divider"></div>
-            <p style="color: var(--text-gray); margin-top: 1rem;">Sovereign developer nations that have officially declared their presence in the Assembly.</p>
-        </div>
-        <div class="council-container">
-            <div class="council-member">
-                <i class="fas fa-flag"></i>
-                <h4><a href="https://dev.to/codekorico" target="_blank" rel="noopener noreferrer">@codekorico</a></h4>
-                <span>The Republic of France</span>
-            </div>
-        </div>
-    </section>
-
-    <section id="resolutions" class="section">
-        <div class="section-header">
-            <h2>Latest from the Assembly</h2>
-            <div class="divider"></div>
-        </div>
+    <section id="resolutions" class="section" style="background-color: var(--un-light-bg);">
+        <div class="section-header"><h2>Latest from the Assembly</h2><div class="divider"></div></div>
         <div class="news-grid">
-            <div class="news-card">
-                <div class="news-image"><i class="fas fa-scroll"></i></div>
-                <div class="news-content">
-                    <div class="news-date">29 December 2026</div>
-                    <h3>The Founding Declaration is Official</h3>
-                    <p>The United Nations of Developers has been formally established on DEV.to, opening its doors to all builder nations.</p>
-                </div>
-            </div>
-            <div class="news-card">
-                <div class="news-image"><i class="fas fa-gavel"></i></div>
-                <div class="news-content">
-                    <div class="news-date">Draft Resolution 001</div>
-                    <h3>Institutional Naming & Sovereignty</h3>
-                    <p>Discussion opened by the Nation of CodeKorico regarding long-term digital sovereignty and institutional naming conventions.</p>
-                </div>
-            </div>
-            <div class="news-card">
-                <div class="news-image"><i class="fas fa-file-signature"></i></div>
-                <div class="news-content">
-                    <div class="news-date">New Nationhood</div>
-                    <h3>Official Declaration of Nationhood</h3>
-                    <p>The Republic of France submitted its official declaration, focusing on universal digital accessibility (a11y) and inclusive web development.</p>
-                </div>
-            </div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-scroll"></i></div><div class="news-content"><div class="news-date">29 December 2026</div><h3>The Founding Declaration is Official</h3><p>The United Nations of Developers has been formally established on DEV.to, opening its doors to all builder nations.</p></div></div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-gavel"></i></div><div class="news-content"><div class="news-date">Draft Resolution 001</div><h3>Institutional Naming & Sovereignty</h3><p>Discussion opened by the Nation of CodeKorico regarding long-term digital sovereignty and institutional naming conventions.</p></div></div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-file-signature"></i></div><div class="news-content"><div class="news-date">New Nationhood</div><h3>Official Declaration of Nationhood</h3><p>The Republic of France submitted its official declaration, focusing on universal digital accessibility (a11y) and inclusive web development.</p></div></div>
         </div>
     </section>
 
     <section id="join" class="section" style="text-align: center; background: var(--un-dark-blue); color: white; border-radius: 8px; margin-bottom: 4rem;">
         <h2 style="font-family: 'Merriweather', serif; margin-bottom: 1rem;">The Assembly is Now Open</h2>
-        <p style="max-width: 600px; margin: 0 auto 2rem; opacity: 0.9;">
-            Whether you are an independent developer, open-source contributor, or a student, your voice matters. 
-            Introduce your nation and take your seat in the General Assembly.
-        </p>
+        <p style="max-width: 600px; margin: 0 auto 2rem; opacity: 0.9;">Whether you are an independent developer, open-source contributor, or a student, your voice matters. Introduce your nation and take your seat in the General Assembly.</p>
         <a href="https://dev.to/united-nations" target="_blank" class="btn-primary" style="background: white; color: var(--un-dark-blue);">Apply for Nationhood</a>
     </section>
 
     <footer>
         <div class="footer-grid">
-            <div class="footer-col">
-                <h4>United Nations of Developers</h4>
-                <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">One Community. Countless Nations. One Shared Future.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Governance</h4>
-                <ul>
-                    <li><a href="#governance">Founding Council</a></li>
-                    <li><a href="#">General Assembly</a></li>
-                    <li><a href="#">Resolutions & Treaties</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Initiatives</h4>
-                <ul>
-                    <li><a href="#">International Campaigns</a></li>
-                    <li><a href="#">Cross-Nation Collaboration</a></li>
-                    <li><a href="#">Innovation Challenges</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Connect</h4>
-                <ul>
-                    <li><a href="https://dev.to/united-nations" target="_blank"><i class="fas fa-external-link-alt"></i> DEV.to Organization</a></li>
-                    <li><a href="https://dev.to/akhourianmolkumar" target="_blank"><i class="fas fa-user"></i> @akhourianmolkumar</a></li>
-                    <li><a href="https://dev.to/effessdev" target="_blank"><i class="fas fa-user"></i> @effessdev</a></li>
-                    <li><a href="https://dev.to/puneetkumar2010" target="_blank"><i class="fas fa-user"></i> @puneetkumar2010</a></li>
-                </ul>
-            </div>
+            <div class="footer-col"><h4>United Nations of Developers</h4><p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">One Community. Countless Nations. One Shared Future.</p></div>
+            <div class="footer-col"><h4>Governance</h4><ul><li><a href="#governance">Founding Council</a></li><li><a href="#">General Assembly</a></li><li><a href="#">Resolutions & Treaties</a></li></ul></div>
+            <div class="footer-col"><h4>Initiatives</h4><ul><li><a href="#">International Campaigns</a></li><li><a href="#">Cross-Nation Collaboration</a></li><li><a href="#">Innovation Challenges</a></li></ul></div>
+            <div class="footer-col"><h4>Connect</h4><ul>
+                <li><a href="https://dev.to/united-nations" target="_blank"><i class="fas fa-external-link-alt"></i> DEV.to Organization</a></li>
+                <li><a href="https://dev.to/akhourianmolkumar" target="_blank"><i class="fas fa-user"></i> @akhourianmolkumar</a></li>
+                <li><a href="https://dev.to/effessdev" target="_blank"><i class="fas fa-user"></i> @effessdev</a></li>
+                <li><a href="https://dev.to/puneetkumar2010" target="_blank"><i class="fas fa-user"></i> @puneetkumar2010</a></li>
+            </ul></div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 United Nations of Developers. Established 29 December 2026. Unity is Strength.</p>
+            <a href="https://hynaweb.vercel.app/" target="_blank" rel="noopener noreferrer" class="built-by">
+                <svg class="hw-mark" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" aria-label="HynaWeb logo">
+                    <polygon points="22,0 31,15 13,15" fill="#F5920B"/>
+                    <polygon points="2,48 15,48 24,19 11,19" fill="#1A1A1A"/>
+                    <polygon points="7,31 21,31 21,39 5,39" fill="#1A1A1A"/>
+                    <polygon points="22,19 31,19 42,48 30,48" fill="#F5920B"/>
+                </svg>
+                <span>Built by <span class="hw-name">HYNAWEB</span></span>
+            </a>
         </div>
     </footer>
 
